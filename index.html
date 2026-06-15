@@ -1,0 +1,1528 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <title>KosKuy - Platform Pencarian Kos Tanjungpinang</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+      font-family: 'Inter', sans-serif;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+    }
+
+    .logo-text {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 24px;
+      background: linear-gradient(135deg, #1e3a8a 0%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .smooth-transition {
+      transition: all 0.3s ease;
+    }
+
+    .page {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hover-lift {
+      transition: all 0.3s ease;
+    }
+
+    .hover-lift:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -5px rgba(30, 58, 138, 0.3);
+    }
+
+    .rating-stars {
+      color: #f59e0b;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 60px;
+      height: 60px;
+      background: #25d366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+      z-index: 999;
+      transition: all 0.3s ease;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+    }
+
+    .search-card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      margin: -60px auto 0;
+      max-width: 900px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .input-field {
+      border: 2px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: #1e3a8a;
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+    }
+
+    .kos-card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .kos-card:hover {
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+      transform: translateY(-8px);
+    }
+
+    .kos-image {
+      width: 100%;
+      height: 220px;
+      background: linear-gradient(135deg, #e0e7ff 0%, #dbeafe 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kos-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .kos-image .image-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.35), rgba(15, 23, 42, 0.02));
+      pointer-events: none;
+    }
+
+    .kos-image::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100px;
+      height: 100px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+    }
+
+    .favorite-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 5;
+    }
+
+    .favorite-btn:hover {
+      transform: scale(1.1);
+      background: #fee2e2;
+    }
+
+    .favorite-btn.active {
+      background: #ef4444;
+      color: #ffffff;
+      box-shadow: 0 10px 20px rgba(239, 68, 68, 0.25);
+    }
+
+    .favorite-btn.active:hover {
+      background: #dc2626;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 20px;
+      padding: 32px;
+      max-width: 500px;
+      width: 90%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: white;
+      padding: 16px 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      z-index: 2000;
+      animation: slideIn 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(100px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      background: #f0f9ff;
+      color: #1e40af;
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .navbar-active {
+      color: #1e3a8a;
+      font-weight: 600;
+    }
+
+    .filter-group {
+      margin-bottom: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .filter-group:last-child {
+      border-bottom: none;
+    }
+
+    .checkbox-custom {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      padding: 8px 0;
+      transition: all 0.2s ease;
+    }
+
+    .checkbox-custom:hover {
+      color: #1e3a8a;
+    }
+
+    .checkbox-custom input {
+      cursor: pointer;
+      width: 18px;
+      height: 18px;
+      accent-color: #f59e0b;
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="bg-gray-50">
+  <!-- Navbar -->
+  <nav class="bg-white sticky top-0 z-50 shadow-sm smooth-transition">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+     <!-- Logo -->
+     <div class="flex items-center gap-2 cursor-pointer" onclick="navigateTo('home')">
+      <div class="logo-text">
+       KosKuy
+      </div>
+     </div><!-- Menu Desktop -->
+     <div class="hidden md:flex items-center gap-8">
+      <button onclick="navigateTo('home')" class="nav-link smooth-transition hover:text-blue-900" data-page="home">Home</button> <button onclick="navigateTo('explore')" class="nav-link smooth-transition hover:text-blue-900" data-page="explore">Cari Kos</button> <button onclick="navigateTo('favorites')" class="nav-link smooth-transition hover:text-blue-900" data-page="favorites">Favorit</button> <button onclick="navigateTo('about')" class="nav-link smooth-transition hover:text-blue-900" data-page="about">Tentang</button> <button onclick="navigateTo('faq')" class="nav-link smooth-transition hover:text-blue-900" data-page="faq">Bantuan</button>
+     </div><!-- Auth Buttons -->
+     <div class="flex items-center gap-3">
+      <button onclick="navigateTo('login')" class="px-4 py-2 text-blue-900 font-600 smooth-transition hover:bg-blue-50 rounded-lg">Login</button> <button onclick="navigateTo('register')" class="btn-primary text-white px-6 py-2 rounded-lg font-600">Daftar</button> <button class="md:hidden text-blue-900" onclick="toggleMobileMenu()"> <i data-lucide="menu" style="width: 24px; height: 24px;"></i> </button>
+     </div>
+    </div><!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden pb-4 border-t">
+    <button onclick="navigateTo('home')" class="block w-full text-left px-4 py-2 hover:bg-blue-50 rounded">Home</button> <button onclick="navigateTo('explore')" class="block w-full text-left px-4 py-2 hover:bg-blue-50 rounded">Cari Kos</button> <button onclick="navigateTo('favorites')" class="block w-full text-left px-4 py-2 hover:bg-blue-50 rounded">Favorit</button> <button onclick="navigateTo('about')" class="block w-full text-left px-4 py-2 hover:bg-blue-50 rounded">Tentang</button> <button onclick="navigateTo('faq')" class="block w-full text-left px-4 py-2 hover:bg-blue-50 rounded">Bantuan</button>
+    </div>
+   </div>
+  </nav><!-- PAGE: HOME -->
+  <div id="home" class="page active">
+   <!-- Hero Section -->
+   <section class="bg-gradient-to-br from-blue-900 via-blue-800 to-blue-600 text-white pt-20 pb-32 relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-3xl"></div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+     <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div>
+       <h1 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">Cari Kos di Tanjungpinang Jadi Lebih Mudah!</h1>
+       <p class="text-xl text-blue-100 mb-8">Temukan kos nyaman, harga terjangkau, dan booking cepat hanya dalam beberapa klik.</p><button onclick="navigateTo('explore')" class="bg-yellow-400 hover:bg-yellow-500 text-blue-900 font-bold py-3 px-8 rounded-lg transition transform hover:scale-105"> Cari Kos Sekarang </button>
+      </div>
+      <div class="hidden md:flex justify-center">
+       <div class="w-80 h-80 rounded-3xl overflow-hidden border border-white/20 shadow-2xl relative">
+        <img src="kosputribintangjaya.jpg" alt="Kos modern di Tanjungpinang" class="w-full h-full object-cover" style="object-position: center top;">
+        <div class="absolute inset-0 bg-gradient-to-t from-blue-950/35 to-transparent"></div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Search Bar -->
+   <section class="py-12">
+    <div class="search-card">
+     <h3 class="text-xl font-bold text-gray-900 mb-6">Temukan Kos Impianmu</h3>
+     <div class="grid md:grid-cols-5 gap-4">
+      <div>
+       <label class="block text-sm font-600 text-gray-700 mb-2">Lokasi</label> <select class="input-field w-full"> <option>Tanjungpinang</option> </select>
+      </div>
+      <div>
+       <label class="block text-sm font-600 text-gray-700 mb-2">Wilayah</label> <select id="homeSearchArea" class="input-field w-full"> <option value="">Semua Wilayah</option> <option value="Batu 9">Batu 9</option> <option value="Batu 10">Batu 10</option> <option value="Dompak">Dompak</option> <option value="Senggarang">Senggarang</option> <option value="KM 8">KM 8</option> </select>
+      </div>
+      <div>
+       <label class="block text-sm font-600 text-gray-700 mb-2">Tipe Kos</label> <select id="homeSearchType" class="input-field w-full"> <option value="">Semua Tipe</option> <option value="Putra">Putra</option> <option value="Putri">Putri</option> <option value="Campur">Campur</option> </select>
+      </div>
+      <div>
+       <label class="block text-sm font-600 text-gray-700 mb-2">Harga</label> <select id="homeSearchPrice" class="input-field w-full"> <option value="">Semua Harga</option> <option value="500000-1000000">Rp500k-1jt</option> <option value="1000000-1500000">Rp1jt-1.5jt</option> <option value="1500000-2500000">Rp1.5jt-2.5jt</option> </select>
+      </div>
+      <div class="flex items-end">
+      <button onclick="applyHomeSearch()" class="btn-primary text-white w-full py-3 rounded-lg font-bold"> Cari </button>
+      </div>
+     </div>
+    </div>
+   </section><!-- Kos Populer -->
+   <section class="py-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+     <h2 class="text-4xl font-bold text-gray-900 mb-12">Kos Populer di Tanjungpinang</h2>
+     <div class="grid md:grid-cols-3 gap-8">
+      <!-- Kos Card 1 -->
+      <div class="kos-card hover-lift">
+       <div class="kos-image relative">
+        <img src="kosputribintangjaya.jpg" alt="Kos Putri Bintang Jaya">
+        <div class="image-overlay"></div>
+        <div class="favorite-btn ${isFavorite(1) ? 'active' : ''}" onclick="toggleFavoriteById(1, event)">
+         <i data-lucide="heart" style="width: 20px; height: 20px; ${isFavorite(1) ? 'fill: currentColor; color: #ffffff;' : 'color: #9ca3af;'}"></i>
+        </div>
+       </div>
+       <div class="p-6">
+        <h3 class="font-bold text-lg mb-2">Kos Putri Bintang Jaya</h3>
+        <p class="text-gray-600 text-sm mb-4 flex items-center gap-2"><i data-lucide="map-pin" style="width: 16px; height: 16px;"></i> Batu 9, Tanjungpinang</p>
+        <div class="flex justify-between items-center mb-4">
+         <span class="text-2xl font-bold text-blue-900">Rp750K</span> <span class="text-sm text-gray-600">/bulan</span>
+        </div>
+        <div class="flex items-center gap-2 mb-4">
+         <div class="rating-stars flex">
+          <i data-lucide="star" style="width: 16px; height: 16px; fill: currentColor;"></i> <i data-lucide="star" style="width: 16px; height: 16px; fill: currentColor;"></i> <i data-lucide="star" style="width: 16px; height: 16px; fill: currentColor;"></i> <i data-lucide="star" style="width: 16px; height: 16px; fill: currentColor;"></i> <i data-lucide="star" style="width: 16px; height: 16px; fill: currentColor;"></i>
+         </div><span class="text-sm text-gray-600">(124 review)</span>
+        </div><button onclick="navigateTo('detail', 1)" class="w-full bg-blue-50 hover:bg-blue-100 text-blue-900 font-bold py-2 rounded-lg transition"> Lihat Detail </button>
+       </div>
+      </div><!-- Kos Card 2 -->
+      <div class="kos-card hover-lift">
+       <div class="kos-image relative">
+        <img src="kosputrasejahtera.jpg" alt="Kos Putra Sejahtera">
+        <div class="image-overlay"></div>
+        <div class="favorite-btn ${isFavorite(2) ? 'active' : ''}" onclick="toggleFavoriteById(2, event)">
+         <i data-lucide="heart" style="width: 20px; height: 20px; ${isFavorite(2) ? 'fill: currentColor; color: #ffffff;' : 'color: #9ca3af;'}"></i>
+        </div>
+       </div>
+       <div class="p-6">
+        <h3 class="font-bold text-lg mb-2">Kos Putra Sejahtera</h3>
+        <p class="text-gray-600 text-sm mb-4 flex items-center gap-2"><i data-lucide="map-pin" style="width: 16px; height: 16px;"></i> Batu 10, Tanjungpinang</p>
+        <div class="flex justify-between items-center mb-4">
+         <span class="text-2xl font-bold text-blue-900">Rp600K</span> <span class="text-sm text-gray-600">/bulan</span>
+        </div>
+        <div class="flex items-center gap-2 mb-4">
+         <div class="rating-stars flex">
+          <i data-lucide="star" style="width: 16px; height: 16px; fill: currentColor;"></i> <i data-lucide="star" style="width: 16px; height: 16px; fill: currentColor;"></i> <i data-lucide="star" style="width: 16px; height: 16px; fill: currentColor;"></i> <i data-lucide="star" style="width: 16px; height: 16px; fill: currentColor;"></i> <i data-lucide="star" style="width: 16px; height: 16px;"></i>
+         </div><span class="text-sm text-gray-600">(98 review)</span>
+        </div><button onclick="navigateTo('detail', 2)" class="w-full bg-blue-50 hover:bg-blue-100 text-blue-900 font-bold py-2 rounded-lg transition"> Lihat Detail </button>
+       </div>
+      </div><!-- Kos Card 3 -->
+      <div class="kos-card hover-lift">
+       <div class="kos-image relative">
+        <img src="koscampurmerdeka.jpg" alt="Kos Campur Merdeka">
+        <div class="image-overlay"></div>
+        <div class="favorite-btn ${isFavorite(3) ? 'active' : ''}" onclick="toggleFavoriteById(3, event)">
+         <i data-lucide="heart" style="width: 20px; height: 20px; ${isFavorite(3) ? 'fill: currentColor; color: #ffffff;' : 'color: #9ca3af;'}"></i>
+        </div>
+       </div>
+       <div class="p-6">
+        <h3 class="font-bold text-lg mb-2">Kos Campur Merdeka</h3>
+        <p class="text-gray-600 text-sm mb-4 flex items-center gap-2"><i data-lucide="map-pin" style="width: 16px; height: 16px;"></i> Dompak, Tanjungpinang</p>
+        <div class="flex justify-between items-center mb-4">
+         <span class="text-2xl font-bold text-blue-900">Rp550K</span> <span class="text-sm text-gray-600">/bulan</span>
+        </div>
+        <div class="flex items-center gap-2 mb-4">
+         <div class="rating-stars flex">
+          <i data-lucide="star" style="width: 16px; height: 16px; fill: currentColor;"></i> <i data-lucide="star" style="width: 16px; height: 16px; fill: currentColor;"></i> <i data-lucide="star" style="width: 16px; height: 16px; fill: currentColor;"></i> <i data-lucide="star" style="width: 16px; height: 16px; fill: currentColor;"></i> <i data-lucide="star" style="width: 16px; height: 16px; fill: currentColor;"></i>
+         </div><span class="text-sm text-gray-600">(156 review)</span>
+        </div><button onclick="navigateTo('detail', 3)" class="w-full bg-blue-50 hover:bg-blue-100 text-blue-900 font-bold py-2 rounded-lg transition"> Lihat Detail </button>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Why KosKuy -->
+   <section class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+    <div class="max-w-7xl mx-auto">
+     <h2 class="text-4xl font-bold text-center text-gray-900 mb-16">Kenapa Pilih KosKuy?</h2>
+     <div class="grid md:grid-cols-4 gap-8">
+      <div class="text-center">
+       <div class="bg-blue-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+        <i data-lucide="zap" style="width: 40px; height: 40px; color: #1e3a8a;"></i>
+       </div>
+       <h3 class="text-xl font-bold mb-2">Booking Cepat</h3>
+       <p class="text-gray-600">Proses booking mudah dan instant confirmation dari pemilik kos</p>
+      </div>
+      <div class="text-center">
+       <div class="bg-yellow-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+        <i data-lucide="tag" style="width: 40px; height: 40px; color: #b45309;"></i>
+       </div>
+       <h3 class="text-xl font-bold mb-2">Harga Transparan</h3>
+       <p class="text-gray-600">Semua biaya tercantum jelas tanpa hidden charge</p>
+      </div>
+      <div class="text-center">
+       <div class="bg-green-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+        <i data-lucide="image" style="width: 40px; height: 40px; color: #15803d;"></i>
+       </div>
+       <h3 class="text-xl font-bold mb-2">Foto Asli</h3>
+       <p class="text-gray-600">Semua foto dari verifikasi kami, bukan hasil photoshop</p>
+      </div>
+      <div class="text-center">
+       <div class="bg-purple-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+        <i data-lucide="message-circle" style="width: 40px; height: 40px; color: #6b21a8;"></i>
+       </div>
+       <h3 class="text-xl font-bold mb-2">Chat Langsung</h3>
+       <p class="text-gray-600">Hubungi pemilik kos melalui WhatsApp tanpa perantara</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Testimonial -->
+   <section class="py-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+     <h2 class="text-4xl font-bold text-center text-gray-900 mb-16">Testimoni Pengguna</h2>
+     <div class="grid md:grid-cols-3 gap-8">
+      <!-- Testimonial 1 -->
+      <div class="bg-white rounded-lg p-8 shadow-lg border border-gray-100">
+       <div class="flex gap-1 mb-4">
+        <i data-lucide="star" style="width: 20px; height: 20px; color: #f59e0b; fill: currentColor;"></i> <i data-lucide="star" style="width: 20px; height: 20px; color: #f59e0b; fill: currentColor;"></i> <i data-lucide="star" style="width: 20px; height: 20px; color: #f59e0b; fill: currentColor;"></i> <i data-lucide="star" style="width: 20px; height: 20px; color: #f59e0b; fill: currentColor;"></i> <i data-lucide="star" style="width: 20px; height: 20px; color: #f59e0b; fill: currentColor;"></i>
+       </div>
+       <p class="text-gray-700 mb-6 italic">"KosKuy benar-benar memudahkan saya mencari kos di Tanjungpinang. Prosesnya cepat dan pemilik kosnya responsif. Rekomendasi banget!"</p>
+       <div class="flex items-center gap-4">
+        <div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full"></div>
+        <div>
+         <p class="font-bold">Siti Nurhaliza</p>
+         <p class="text-sm text-gray-600">Mahasiswa UMRAH</p>
+        </div>
+       </div>
+      </div><!-- Testimonial 2 -->
+      <div class="bg-white rounded-lg p-8 shadow-lg border border-gray-100">
+       <div class="flex gap-1 mb-4">
+        <i data-lucide="star" style="width: 20px; height: 20px; color: #f59e0b; fill: currentColor;"></i> <i data-lucide="star" style="width: 20px; height: 20px; color: #f59e0b; fill: currentColor;"></i> <i data-lucide="star" style="width: 20px; height: 20px; color: #f59e0b; fill: currentColor;"></i> <i data-lucide="star" style="width: 20px; height: 20px; color: #f59e0b; fill: currentColor;"></i> <i data-lucide="star" style="width: 20px; height: 20px; color: #f59e0b; fill: currentColor;"></i>
+       </div>
+       <p class="text-gray-700 mb-6 italic">"Pertama kali pakai aplikasi kos yang bener-bener detail dan transparan. Harga sesuai dengan fasilitas yang diberikan. Top!"</p>
+       <div class="flex items-center gap-4">
+        <div class="w-12 h-12 bg-gradient-to-br from-green-400 to-green-600 rounded-full"></div>
+        <div>
+         <p class="font-bold">Budi Santoso</p>
+         <p class="text-sm text-gray-600">Pekerja Lepas</p>
+        </div>
+       </div>
+      </div><!-- Testimonial 3 -->
+      <div onclick="navigateTo('explore')" class="bg-white rounded-lg p-8 shadow-lg border border-gray-100">
+       <div class="flex gap-1 mb-4">
+        <i data-lucide="star" style="width: 20px; height: 20px; color: #f59e0b; fill: currentColor;"></i> <i data-lucide="star" style="width: 20px; height: 20px; color: #f59e0b; fill: currentColor;"></i> <i data-lucide="star" style="width: 20px; height: 20px; color: #f59e0b; fill: currentColor;"></i> <i data-lucide="star" style="width: 20px; height: 20px; color: #f59e0b; fill: currentColor;"></i> <i data-lucide="star" style="width: 20px; height: 20px; color: #ccc;"></i>
+       </div>
+       <p class="text-gray-700 mb-6 italic">"Sedang mencari kos impian Anda? Bergabunglah dengan ribuan pengguna yang puas bersama KosKuy!"</p>
+       <div class="flex items-center gap-4">
+        <div class="w-12 h-12 bg-gradient-to-br from-purple-400 to-purple-600 rounded-full"></div>
+        <div>
+         <p class="font-bold">Testimoni Anda di Sini</p>
+         <p class="text-sm text-gray-600">Bagikan pengalaman Anda</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="bg-gray-900 text-white py-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+     <div class="grid md:grid-cols-4 gap-12 mb-12">
+      <div>
+       <h3 class="text-2xl font-bold mb-4 bg-gradient-to-r from-yellow-400 to-yellow-300 bg-clip-text text-transparent">KosKuy</h3>
+       <p class="text-gray-400">Platform pencarian dan pemesanan kos online khusus Tanjungpinang</p>
+      </div>
+      <div>
+       <h4 class="font-bold mb-4">Navigasi</h4>
+       <ul class="space-y-2 text-gray-400">
+        <li><button onclick="navigateTo('home')" class="hover:text-white transition">Home</button></li>
+        <li><button onclick="navigateTo('explore')" class="hover:text-white transition">Cari Kos</button></li>
+        <li><button onclick="navigateTo('faq')" class="hover:text-white transition">Bantuan</button></li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="font-bold mb-4">Kontak</h4>
+       <ul class="space-y-2 text-gray-400">
+        <li class="flex items-center gap-2"><i data-lucide="phone" style="width: 16px; height: 16px;"></i> <a href="https://wa.me/628XXXXXXXXXX" target="_blank" class="hover:text-white transition">+62 8XX-XXXX-XXXX</a></li>
+        <li class="flex items-center gap-2"><i data-lucide="mail" style="width: 16px; height: 16px;"></i> <span>support@koskuy.id</span></li>
+        <li class="flex items-center gap-2"><i data-lucide="map-pin" style="width: 16px; height: 16px;"></i> <span>Tanjungpinang, Kepulauan Riau</span></li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="font-bold mb-4">Ikuti Kami</h4>
+       <div class="flex gap-4">
+        <a href="#" target="_blank" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-yellow-400 hover:text-gray-900 transition"> <i data-lucide="instagram" style="width: 20px; height: 20px;"></i> </a> <a href="#" target="_blank" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-yellow-400 hover:text-gray-900 transition"> <i data-lucide="facebook" style="width: 20px; height: 20px;"></i> </a> <a href="#" target="_blank" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-yellow-400 hover:text-gray-900 transition"> <i data-lucide="twitter" style="width: 20px; height: 20px;"></i> </a>
+       </div>
+      </div>
+     </div>
+     <div class="border-t border-gray-800 pt-8 flex justify-between items-center flex-wrap gap-4">
+      <p class="text-gray-400 text-sm">© 2024 KosKuy. All rights reserved.</p>
+      <div class="flex gap-6 text-sm text-gray-400">
+       <a href="#" class="hover:text-white transition">Kebijakan Privasi</a> <a href="#" class="hover:text-white transition">Syarat &amp; Ketentuan</a>
+      </div>
+     </div>
+    </div>
+   </footer>
+  </div><!-- PAGE: EXPLORE -->
+  <div id="explore" class="page">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <h1 class="text-4xl font-bold text-gray-900 mb-8">Cari Kos di Tanjungpinang</h1>
+    <div class="grid lg:grid-cols-4 gap-8">
+     <!-- Filter Sidebar -->
+     <div class="lg:col-span-1">
+      <div class="bg-white rounded-lg p-6 shadow-sm sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pr-2">
+       <h3 class="text-xl font-bold mb-6">Filter</h3><!-- Harga Filter -->
+       <div class="filter-group">
+        <h4 class="font-bold mb-4 text-gray-900">Harga per Bulan</h4><input type="range" min="500000" max="2500000" value="1500000" class="w-full" id="priceSlider" oninput="updatePriceDisplay(); applyFilters()">
+        <p class="text-sm text-gray-600 mt-2">Hingga <span id="priceValue">Rp1.500.000</span></p>
+        <div class="flex gap-2 mt-4">
+         <label class="checkbox-custom"> <input type="checkbox" value="500000-1000000" onchange="applyFilters()"> <span>Rp500K-1jt</span> </label>
+        </div>
+        <div class="flex gap-2">
+         <label class="checkbox-custom"> <input type="checkbox" value="1000000-1500000" onchange="applyFilters()"> <span>Rp1jt-1.5jt</span> </label>
+        </div>
+        <div class="flex gap-2">
+         <label class="checkbox-custom"> <input type="checkbox" value="1500000-2500000" onchange="applyFilters()"> <span>Rp1.5jt-2.5jt</span> </label>
+        </div>
+       </div><!-- Tipe Kos Filter -->
+       <div class="filter-group">
+        <h4 class="font-bold mb-4 text-gray-900">Tipe Kos</h4><label class="checkbox-custom"> <input type="checkbox" value="Putra" onchange="applyFilters()"> <span>Putra</span> </label> <label class="checkbox-custom"> <input type="checkbox" value="Putri" onchange="applyFilters()"> <span>Putri</span> </label> <label class="checkbox-custom"> <input type="checkbox" value="Campur" onchange="applyFilters()"> <span>Campur</span> </label>
+       </div><!-- Fasilitas Filter -->
+       <div class="filter-group">
+        <h4 class="font-bold mb-4 text-gray-900">Fasilitas</h4><label class="checkbox-custom"> <input type="checkbox" value="WiFi" onchange="applyFilters()"> <span>WiFi</span> </label> <label class="checkbox-custom"> <input type="checkbox" value="AC" onchange="applyFilters()"> <span>AC</span> </label> <label class="checkbox-custom"> <input type="checkbox" value="Parkir" onchange="applyFilters()"> <span>Parkir</span> </label> <label class="checkbox-custom"> <input type="checkbox" value="Kamar Mandi Dalam" onchange="applyFilters()"> <span>Kamar Mandi Dalam</span> </label> <label class="checkbox-custom"> <input type="checkbox" value="Laundry" onchange="applyFilters()"> <span>Laundry</span> </label>
+       </div><!-- Area Filter -->
+       <div class="filter-group">
+        <h4 class="font-bold mb-4 text-gray-900">Area</h4><label class="checkbox-custom"> <input type="checkbox" value="Batu 9" onchange="applyFilters()"> <span>Batu 9</span> </label> <label class="checkbox-custom"> <input type="checkbox" value="Batu 10" onchange="applyFilters()"> <span>Batu 10</span> </label> <label class="checkbox-custom"> <input type="checkbox" value="Dompak" onchange="applyFilters()"> <span>Dompak</span> </label> <label class="checkbox-custom"> <input type="checkbox" value="Senggarang" onchange="applyFilters()"> <span>Senggarang</span> </label> <label class="checkbox-custom"> <input type="checkbox" value="KM 8" onchange="applyFilters()"> <span>KM 8</span> </label>
+       </div><button onclick="resetFilters()" class="w-full bg-gray-200 hover:bg-gray-300 text-gray-900 font-bold py-2 rounded-lg mt-6 transition"> Reset Filter </button>
+      </div>
+     </div><!-- Kos List -->
+     <div class="lg:col-span-3">
+      <!-- Sorting -->
+      <div class="flex justify-between items-center mb-8">
+       <p class="text-gray-600">Menampilkan <span id="kosCount">12</span> hasil</p><select class="input-field" onchange="applySorting(this.value)"> <option value="">Urutkan</option> <option value="termurah">Harga Termurah</option> <option value="termahal">Harga Termahal</option> <option value="rating">Rating Tertinggi</option> <option value="populer">Paling Populer</option> </select>
+      </div><!-- Kos Grid -->
+      <div id="kosGrid" class="space-y-6">
+       <!-- Kos akan di-render oleh JavaScript -->
+      </div>
+     </div>
+    </div>
+   </div><!-- Footer -->
+   <footer class="bg-gray-900 text-white py-12 px-4 sm:px-6 lg:px-8 mt-20">
+    <div class="max-w-7xl mx-auto text-center">
+     <p class="text-gray-400">© 2024 KosKuy. Platform Pencarian Kos Tanjungpinang</p>
+    </div>
+   </footer>
+  </div><!-- PAGE: DETAIL -->
+  <div id="favorites" class="page">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <button onclick="navigateTo('home')" class="flex items-center gap-2 text-blue-900 font-600 mb-8 hover:gap-3 transition"> <i data-lucide="arrow-left" style="width: 20px; height: 20px;"></i> Kembali </button>
+    <div class="flex items-end justify-between gap-4 mb-10 flex-wrap">
+     <div>
+      <h1 class="text-4xl font-bold text-gray-900 mb-2">Kos Favorit</h1>
+      <p class="text-gray-600">Semua kos yang sudah Anda simpan akan muncul di sini.</p>
+     </div>
+     <button onclick="navigateTo('explore')" class="btn-primary text-white px-5 py-3 rounded-lg font-bold">Cari Kos Lagi</button>
+    </div>
+    <div id="favoritesGrid" class="grid md:grid-cols-2 xl:grid-cols-3 gap-8"></div>
+   </div>
+  </div><!-- PAGE: DETAIL -->
+  <div id="detail" class="page">
+   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <button onclick="navigateTo('explore')" class="flex items-center gap-2 text-blue-900 font-600 mb-8 hover:gap-3 transition"> <i data-lucide="arrow-left" style="width: 20px; height: 20px;"></i> Kembali </button>
+    <div class="grid md:grid-cols-3 gap-8">
+     <!-- Main Content -->
+     <div class="md:col-span-2">
+      <!-- Image Gallery -->
+      <div id="detailGallery" class="rounded-lg overflow-hidden bg-gradient-to-br from-blue-100 to-blue-50 mb-8 h-96">
+      <img id="detailImage1" src="kosputribintangjaya.jpg" alt="Kos Putri Bintang Jaya" class="w-full h-full object-cover">
+      </div>
+      <div class="mb-8">
+       <h1 id="detailTitle" class="text-4xl font-bold text-gray-900 mb-4">Kos Putri Bintang Jaya</h1>
+       <div class="flex items-center gap-4 mb-6">
+        <div class="flex items-center gap-2">
+         <div class="rating-stars flex">
+          <i data-lucide="star" style="width: 18px; height: 18px; fill: currentColor;"></i> <i data-lucide="star" style="width: 18px; height: 18px; fill: currentColor;"></i> <i data-lucide="star" style="width: 18px; height: 18px; fill: currentColor;"></i> <i data-lucide="star" style="width: 18px; height: 18px; fill: currentColor;"></i> <i data-lucide="star" style="width: 18px; height: 18px; fill: currentColor;"></i>
+         </div><span class="font-bold">5.0</span>
+        </div><span class="text-gray-600">(124 reviews)</span>
+       </div>
+       <p class="text-gray-600 flex items-center gap-2"><i data-lucide="map-pin" style="width: 20px; height: 20px; color: #ef4444;"></i> <span id="detailArea">Batu 9, Tanjungpinang, Kepulauan Riau</span></p>
+      </div><!-- Deskripsi -->
+      <div class="mb-8">
+       <h2 class="text-2xl font-bold text-gray-900 mb-4">Tentang Kos Ini</h2>
+       <p id="detailDescription1" class="text-gray-700 leading-relaxed mb-4">Kos Putri Bintang Jaya adalah hunian terpercaya khusus untuk wanita yang terletak di area Batu 9 Tanjungpinang. Dengan fasilitas lengkap dan harga terjangkau, kami siap menjadi rumah kedua Anda.</p>
+       <p id="detailDescription2" class="text-gray-700 leading-relaxed">Lokasi strategis dekat dengan berbagai kampus, sekolah, dan pusat perbelanjaan di Tanjungpinang. Keamanan 24 jam dengan CCTV dan sistem akses pintar memastikan kenyamanan Anda.</p>
+      </div><!-- Fasilitas -->
+      <div class="mb-8">
+       <h2 class="text-2xl font-bold text-gray-900 mb-6">Fasilitas</h2>
+       <div class="grid md:grid-cols-2 gap-4">
+        <div class="flex items-center gap-3 p-4 bg-blue-50 rounded-lg">
+         <i data-lucide="wifi" style="width: 24px; height: 24px; color: #1e3a8a;"></i> <span class="font-600">WiFi 24 Jam</span>
+        </div>
+        <div class="flex items-center gap-3 p-4 bg-blue-50 rounded-lg">
+         <i data-lucide="thermometer" style="width: 24px; height: 24px; color: #1e3a8a;"></i> <span class="font-600">AC / Pendingin</span>
+        </div>
+        <div class="flex items-center gap-3 p-4 bg-blue-50 rounded-lg">
+         <i data-lucide="car" style="width: 24px; height: 24px; color: #1e3a8a;"></i> <span class="font-600">Parkir Aman</span>
+        </div>
+        <div class="flex items-center gap-3 p-4 bg-blue-50 rounded-lg">
+         <i data-lucide="droplet" style="width: 24px; height: 24px; color: #1e3a8a;"></i> <span class="font-600">Air Panas</span>
+        </div>
+        <div class="flex items-center gap-3 p-4 bg-blue-50 rounded-lg">
+         <i data-lucide="shirt" style="width: 24px; height: 24px; color: #1e3a8a;"></i> <span class="font-600">Laundry</span>
+        </div>
+        <div class="flex items-center gap-3 p-4 bg-blue-50 rounded-lg">
+         <i data-lucide="utensils" style="width: 24px; height: 24px; color: #1e3a8a;"></i> <span class="font-600">Dapur Bersama</span>
+        </div>
+       </div>
+      </div><!-- Reviews -->
+      <div>
+       <h2 class="text-2xl font-bold text-gray-900 mb-6">Review Pengguna</h2>
+       <div class="space-y-6">
+        <div class="border-l-4 border-yellow-400 pl-6 py-4">
+         <div class="flex justify-between items-start mb-2">
+          <div>
+           <p class="font-bold">Siti Nurhaliza</p>
+           <p class="text-sm text-gray-600">2 bulan lalu</p>
+          </div>
+          <div class="flex">
+           <i data-lucide="star" style="width: 16px; height: 16px; color: #f59e0b; fill: currentColor;"></i> <i data-lucide="star" style="width: 16px; height: 16px; color: #f59e0b; fill: currentColor;"></i> <i data-lucide="star" style="width: 16px; height: 16px; color: #f59e0b; fill: currentColor;"></i> <i data-lucide="star" style="width: 16px; height: 16px; color: #f59e0b; fill: currentColor;"></i> <i data-lucide="star" style="width: 16px; height: 16px; color: #f59e0b; fill: currentColor;"></i>
+          </div>
+         </div>
+         <p class="text-gray-700">"Sangat memuaskan! Pemiliknya ramah, fasilitas lengkap, dan harganya sesuai. Saya merasa aman tinggal di sini."</p>
+        </div>
+       </div>
+      </div>
+     </div><!-- Sidebar -->
+     <div class="md:col-span-1">
+      <!-- Harga Card -->
+      <div class="bg-white rounded-lg shadow-lg p-6 sticky top-24 mb-6">
+       <div class="mb-6">
+        <p class="text-gray-600 text-sm mb-2">Harga per Bulan</p>
+        <p id="detailPrice" class="text-4xl font-bold text-blue-900">Rp750K</p>
+       </div><button onclick="navigateTo('booking')" class="btn-primary text-white w-full font-bold py-3 rounded-lg mb-3 flex items-center justify-center gap-2"> <i data-lucide="calendar" style="width: 20px; height: 20px;"></i> Booking Sekarang </button> <button class="w-full border-2 border-blue-900 text-blue-900 font-bold py-3 rounded-lg mb-3 flex items-center justify-center gap-2 hover:bg-blue-50 transition"> <i data-lucide="message-circle" style="width: 20px; height: 20px;"></i> Chat Pemilik </button> <button onclick="toggleFavoriteDetail()" class="w-full border-2 border-gray-300 text-gray-700 font-bold py-3 rounded-lg flex items-center justify-center gap-2 hover:bg-gray-50 transition" id="favoriteDetailBtn"> <i data-lucide="heart" style="width: 20px; height: 20px;"></i> Simpan Favorit </button>
+      </div><!-- Info Pemilik -->
+      <div class="bg-white rounded-lg shadow-lg p-6">
+       <h3 class="font-bold text-lg mb-4">Pemilik Kos</h3>
+       <div class="flex items-center gap-4 mb-6">
+        <div class="w-16 h-16 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full"></div>
+        <div>
+         <p class="font-bold">Ibu Siti Rohayati</p>
+         <p class="text-sm text-gray-600">Verified Owner</p>
+        </div>
+       </div>
+       <div class="space-y-3">
+        <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
+         <i data-lucide="phone" style="width: 20px; height: 20px; color: #1e3a8a;"></i> <span class="text-sm">+62 8XX-XXXX-XXXX</span>
+        </div>
+        <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
+         <i data-lucide="message-circle" style="width: 20px; height: 20px; color: #25d366;"></i> <span class="text-sm">WhatsApp</span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- Recommended -->
+    <section class="py-20 mt-20">
+     <h2 class="text-3xl font-bold text-gray-900 mb-8">Kos Sejenis Lainnya</h2>
+     <div class="grid md:grid-cols-3 gap-8">
+      <div class="kos-card hover-lift">
+       <div class="kos-image relative">
+        <i data-lucide="home" style="width: 80px; height: 80px; color: rgba(30, 58, 138, 0.2);"></i>
+        <div class="favorite-btn ${isFavorite(4) ? 'active' : ''}" onclick="toggleFavoriteById(4, event)">
+        <i data-lucide="heart" style="width: 20px; height: 20px; ${isFavorite(4) ? 'fill: currentColor; color: #ffffff;' : 'color: #9ca3af;'}"></i>
+        </div>
+       </div>
+       <div class="p-6">
+        <h3 class="font-bold text-lg mb-2">Kos Putri Sejahtera</h3>
+        <p class="text-gray-600 text-sm mb-4 flex items-center gap-2"><i data-lucide="map-pin" style="width: 16px; height: 16px;"></i> Batu 10, Tanjungpinang</p>
+        <div class="flex justify-between items-center mb-4">
+         <span class="text-2xl font-bold text-blue-900">Rp800K</span> <span class="text-sm text-gray-600">/bulan</span>
+        </div>
+        <div class="flex items-center gap-2 mb-4">
+         <div class="rating-stars flex">
+          <i data-lucide="star" style="width: 16px; height: 16px; fill: currentColor;"></i> <i data-lucide="star" style="width: 16px; height: 16px; fill: currentColor;"></i> <i data-lucide="star" style="width: 16px; height: 16px; fill: currentColor;"></i> <i data-lucide="star" style="width: 16px; height: 16px; fill: currentColor;"></i> <i data-lucide="star" style="width: 16px; height: 16px;"></i>
+         </div><span class="text-sm text-gray-600">(89 review)</span>
+        </div><button onclick="navigateTo('detail', 4)" class="w-full bg-blue-50 hover:bg-blue-100 text-blue-900 font-bold py-2 rounded-lg transition"> Lihat Detail </button>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div><!-- Footer -->
+   <footer class="bg-gray-900 text-white py-12 px-4 sm:px-6 lg:px-8 mt-20">
+    <div class="max-w-7xl mx-auto text-center">
+     <p class="text-gray-400">© 2024 KosKuy. Platform Pencarian Kos Tanjungpinang</p>
+    </div>
+   </footer>
+  </div><!-- PAGE: BOOKING -->
+  <div id="booking" class="page">
+   <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <button onclick="navigateTo('detail')" class="flex items-center gap-2 text-blue-900 font-600 mb-8 hover:gap-3 transition"> <i data-lucide="arrow-left" style="width: 20px; height: 20px;"></i> Kembali </button>
+    <div class="bg-white rounded-lg shadow-lg p-8">
+    <h1 id="bookingTitle" class="text-3xl font-bold text-gray-900 mb-2">Booking Kos Putri Bintang Jaya</h1>
+    <p id="bookingArea" class="text-gray-600 mb-8 flex items-center gap-2"><i data-lucide="map-pin" style="width: 18px; height: 18px;"></i> Batu 9, Tanjungpinang</p>
+     <form id="bookingForm" onsubmit="submitBooking(event)">
+      <div class="mb-8">
+       <h2 class="text-xl font-bold text-gray-900 mb-6">Data Diri Anda</h2>
+       <div class="mb-6">
+        <label class="block text-sm font-600 text-gray-700 mb-2">Nama Lengkap</label> <input type="text" required class="input-field w-full" placeholder="Masukkan nama lengkap Anda">
+       </div>
+       <div class="mb-6">
+        <label class="block text-sm font-600 text-gray-700 mb-2">Nomor WhatsApp</label> <input type="tel" required class="input-field w-full" placeholder="08XX-XXXX-XXXX">
+       </div>
+       <div class="grid md:grid-cols-2 gap-6">
+        <div>
+         <label class="block text-sm font-600 text-gray-700 mb-2">Tanggal Masuk</label> <input type="date" required class="input-field w-full">
+        </div>
+        <div>
+         <label class="block text-sm font-600 text-gray-700 mb-2">Durasi Sewa</label> <select required class="input-field w-full"> <option value="">Pilih durasi</option> <option value="1">1 Bulan</option> <option value="3">3 Bulan</option> <option value="6">6 Bulan</option> <option value="12">12 Bulan</option> </select>
+        </div>
+       </div>
+      </div>
+      <div class="mb-8">
+       <h2 class="text-xl font-bold text-gray-900 mb-6">Metode Pembayaran</h2>
+       <div class="space-y-4">
+        <label class="flex items-center p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-blue-500 transition"> <input type="radio" name="payment" value="transfer" required class="mr-3">
+         <div>
+          <p class="font-600">Transfer Bank</p>
+          <p class="text-sm text-gray-600">Transfer langsung ke rekening pemilik kos</p>
+         </div></label> <label class="flex items-center p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-blue-500 transition"> <input type="radio" name="payment" value="ewallet" required class="mr-3">
+         <div>
+          <p class="font-600">E-Wallet (GCash/Dana/LinkAja)</p>
+          <p class="text-sm text-gray-600">Bayar melalui aplikasi e-wallet</p>
+         </div></label>
+       </div>
+      </div>
+      <div class="bg-blue-50 rounded-lg p-6 mb-8">
+       <div class="flex justify-between mb-3">
+        <span class="text-gray-700">Harga per Bulan:</span> <span id="bookingPrice" class="font-bold">Rp750.000</span>
+       </div>
+       <div class="flex justify-between border-t border-blue-200 pt-3">
+        <span class="font-bold">Total Pembayaran:</span> <span id="bookingTotal" class="text-2xl font-bold text-blue-900">Rp750.000</span>
+       </div>
+      </div>
+      <div class="flex gap-4">
+       <button type="button" onclick="navigateTo('detail')" class="flex-1 border-2 border-gray-300 text-gray-700 font-bold py-3 rounded-lg hover:bg-gray-50 transition"> Batal </button> <button type="submit" class="flex-1 btn-primary text-white font-bold py-3 rounded-lg"> Konfirmasi Booking </button>
+      </div>
+     </form>
+    </div>
+   </div><!-- Footer -->
+   <footer class="bg-gray-900 text-white py-12 px-4 sm:px-6 lg:px-8 mt-20">
+    <div class="max-w-7xl mx-auto text-center">
+     <p class="text-gray-400">© 2024 KosKuy. Platform Pencarian Kos Tanjungpinang</p>
+    </div>
+   </footer>
+  </div><!-- PAGE: LOGIN -->
+  <div id="login" class="page">
+   <div class="min-h-screen flex items-center justify-center px-4 py-12">
+    <div class="max-w-md w-full bg-white rounded-lg shadow-lg p-8">
+     <h1 class="text-3xl font-bold text-gray-900 text-center mb-2">Login</h1>
+     <p class="text-gray-600 text-center mb-8">Masuk ke akun KosKuy Anda</p>
+     <form id="loginForm" onsubmit="submitLogin(event)">
+      <div class="mb-6">
+       <label class="block text-sm font-600 text-gray-700 mb-2">Email</label> <input type="email" name="email" required class="input-field w-full" placeholder="contoh@email.com">
+      </div>
+      <div class="mb-6">
+       <label class="block text-sm font-600 text-gray-700 mb-2">Password</label> <input type="password" name="password" required class="input-field w-full" placeholder="Minimal 6 karakter">
+      </div><button type="submit" class="btn-primary text-white w-full font-bold py-3 rounded-lg mb-4"> Masuk </button>
+     </form>
+     <p class="text-center text-gray-600">Belum punya akun? <button onclick="navigateTo('register')" class="text-blue-900 font-bold hover:underline">Daftar di sini</button></p>
+     <div class="relative my-6">
+      <div class="absolute inset-0 flex items-center">
+       <div class="w-full border-t border-gray-300"></div>
+      </div>
+      <div class="relative flex justify-center text-sm">
+       <span class="px-2 bg-white text-gray-600">Atau</span>
+      </div>
+     </div><button type="button" onclick="loginWithGoogle()" class="w-full border-2 border-gray-300 text-gray-700 font-bold py-3 rounded-lg hover:bg-gray-50 transition flex items-center justify-center gap-2"> <i data-lucide="google" style="width: 20px; height: 20px;"></i> Lanjutkan dengan Google </button>
+    </div>
+   </div>
+  </div><!-- PAGE: REGISTER -->
+  <div id="register" class="page">
+   <div class="min-h-screen flex items-center justify-center px-4 py-12">
+    <div class="max-w-md w-full bg-white rounded-lg shadow-lg p-8">
+     <h1 class="text-3xl font-bold text-gray-900 text-center mb-2">Daftar Akun</h1>
+     <p class="text-gray-600 text-center mb-8">Buat akun KosKuy Anda</p>
+     <form id="registerForm" onsubmit="submitRegister(event)">
+      <div class="mb-4">
+       <label class="block text-sm font-600 text-gray-700 mb-2">Nama Lengkap</label> <input type="text" name="name" required class="input-field w-full" placeholder="Masukkan nama Anda">
+      </div>
+      <div class="mb-4">
+       <label class="block text-sm font-600 text-gray-700 mb-2">Email</label> <input type="email" name="email" required class="input-field w-full" placeholder="contoh@email.com">
+      </div>
+      <div class="mb-4">
+       <label class="block text-sm font-600 text-gray-700 mb-2">Nomor WhatsApp</label> <input type="tel" name="phone" required class="input-field w-full" placeholder="08XX-XXXX-XXXX">
+      </div>
+      <div class="mb-4">
+       <label class="block text-sm font-600 text-gray-700 mb-2">Password</label> <input type="password" name="password" required class="input-field w-full" placeholder="Minimal 6 karakter">
+      </div>
+      <div class="mb-6">
+       <label class="block text-sm font-600 text-gray-700 mb-2">Daftar Sebagai</label>
+       <div class="space-y-2">
+        <label class="flex items-center"> <input type="radio" name="role" value="user" required class="mr-2"> <span>Pencari Kos</span> </label> <label class="flex items-center"> <input type="radio" name="role" value="owner" class="mr-2"> <span>Pemilik Kos</span> </label>
+       </div>
+      </div><label class="flex items-center mb-6"> <input type="checkbox" required class="mr-2"> <span class="text-sm text-gray-600">Saya setuju dengan <button type="button" class="text-blue-900 font-600 hover:underline">Syarat &amp; Ketentuan</button></span> </label> <button type="submit" class="btn-primary text-white w-full font-bold py-3 rounded-lg mb-4"> Daftar </button> <button type="button" onclick="registerWithGoogle()" class="w-full border-2 border-gray-300 text-gray-700 font-bold py-3 rounded-lg hover:bg-gray-50 transition flex items-center justify-center gap-2"> <i data-lucide="google" style="width: 20px; height: 20px;"></i> Daftar dengan Google </button>
+     </form>
+     <p class="text-center text-gray-600 mt-4">Sudah punya akun? <button onclick="navigateTo('login')" class="text-blue-900 font-bold hover:underline">Masuk di sini</button></p>
+    </div>
+   </div>
+  </div><!-- PAGE: ABOUT -->
+  <div id="about" class="page">
+   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <button onclick="navigateTo('home')" class="flex items-center gap-2 text-blue-900 font-600 mb-8 hover:gap-3 transition"> <i data-lucide="arrow-left" style="width: 20px; height: 20px;"></i> Kembali </button>
+    <div class="mb-16">
+     <h1 class="text-5xl font-bold text-gray-900 mb-12">Tentang &amp; Kontak KosKuy</h1>
+     <div class="grid md:grid-cols-2 gap-12 mb-16">
+      <div>
+       <h2 class="text-3xl font-bold text-gray-900 mb-6">Tentang KosKuy</h2>
+       <p class="text-lg text-gray-700 leading-relaxed mb-4">KosKuy adalah platform digital inovatif yang menghubungkan pencari kos dengan pemilik properti di Tanjungpinang. Kami berkomitmen untuk mempermudah proses pencarian, perbandingan, dan pemesanan kos dengan teknologi terdepan.</p>
+       <h3 class="text-2xl font-bold text-gray-900 mb-4 mt-8">Visi Kami</h3>
+       <p class="text-lg text-gray-700 leading-relaxed mb-4">Menjadi platform terpercaya dan terdepan dalam industri hunian kos di Indonesia, khususnya di Tanjungpinang, dengan menyediakan solusi pencarian kos yang mudah, transparan, dan aman bagi semua pengguna.</p>
+       <h3 class="text-2xl font-bold text-gray-900 mb-4 mt-8">Misi Kami</h3>
+       <ul class="text-lg text-gray-700 space-y-3">
+        <li class="flex gap-3"><i data-lucide="check-circle" style="width: 24px; height: 24px; color: #10b981; flex-shrink: 0;"></i> <span>Mempermudah pencari kos menemukan hunian yang sesuai</span></li>
+        <li class="flex gap-3"><i data-lucide="check-circle" style="width: 24px; height: 24px; color: #10b981; flex-shrink: 0;"></i> <span>Memastikan transparansi harga dan fasilitas</span></li>
+        <li class="flex gap-3"><i data-lucide="check-circle" style="width: 24px; height: 24px; color: #10b981; flex-shrink: 0;"></i> <span>Meningkatkan kepercayaan antara pencari dan pemilik kos</span></li>
+        <li class="flex gap-3"><i data-lucide="check-circle" style="width: 24px; height: 24px; color: #10b981; flex-shrink: 0;"></i> <span>Memberikan kemudahan transaksi dan komunikasi</span></li>
+       </ul>
+      </div>
+      <div>
+       <h2 class="text-3xl font-bold text-gray-900 mb-6">Hubungi Kami</h2>
+       <div class="space-y-6">
+        <div class="bg-blue-50 rounded-lg p-6 border-l-4 border-blue-900">
+         <div class="flex items-start gap-4">
+          <div class="w-12 h-12 bg-blue-900 rounded-full flex items-center justify-center flex-shrink-0">
+           <i data-lucide="phone" style="width: 24px; height: 24px; color: white;"></i>
+          </div>
+          <div>
+           <h3 class="font-bold text-lg text-gray-900">WhatsApp</h3><a href="https://wa.me/628XXXXXXXXXX" target="_blank" class="text-blue-900 font-600 hover:underline">+62 812-7584-4392</a>
+           <p class="text-sm text-gray-600 mt-2">Hubungi kami via WhatsApp untuk pertanyaan cepat atau booking</p>
+          </div>
+         </div>
+        </div>
+        <div class="bg-yellow-50 rounded-lg p-6 border-l-4 border-yellow-400">
+         <div class="flex items-start gap-4">
+          <div class="w-12 h-12 bg-yellow-400 rounded-full flex items-center justify-center flex-shrink-0">
+           <i data-lucide="mail" style="width: 24px; height: 24px; color: #1e3a8a;"></i>
+          </div>
+          <div>
+           <h3 class="font-bold text-lg text-gray-900">Email</h3><a href="mailto:support@koskuy.id" class="text-blue-900 font-600 hover:underline">support@koskuy.id</a>
+           <p class="text-sm text-gray-600 mt-2">Kirimkan pertanyaan atau feedback Anda kepada kami</p>
+          </div>
+         </div>
+        </div>
+        <div class="bg-green-50 rounded-lg p-6 border-l-4 border-green-500">
+         <div class="flex items-start gap-4">
+          <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0">
+           <i data-lucide="map-pin" style="width: 24px; height: 24px; color: white;"></i>
+          </div>
+          <div>
+           <h3 class="font-bold text-lg text-gray-900">Lokasi</h3>
+           <p class="text-gray-700 font-600">Tanjungpinang, Kepulauan Riau, Indonesia</p>
+           <p class="text-sm text-gray-600 mt-2">Melayani pencarian dan pemesanan kos di seluruh Tanjungpinang</p>
+          </div>
+         </div>
+        </div>
+        <div class="bg-purple-50 rounded-lg p-6 border-l-4 border-purple-500">
+         <div class="flex items-start gap-4">
+          <div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center flex-shrink-0">
+           <i data-lucide="instagram" style="width: 24px; height: 24px; color: white;"></i>
+          </div>
+          <div>
+           <h3 class="font-bold text-lg text-gray-900">Media Sosial</h3>
+           <div class="flex gap-3 mt-2"><a href="#" target="_blank" class="text-blue-900 font-600 hover:underline text-sm">Instagram</a> <a href="#" target="_blank" class="text-blue-900 font-600 hover:underline text-sm">Facebook</a> <a href="#" target="_blank" class="text-blue-900 font-600 hover:underline text-sm">Twitter</a>
+           </div>
+           <p class="text-sm text-gray-600 mt-2">Ikuti kami untuk update terbaru dan penawaran spesial</p>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><!-- Footer -->
+   <footer class="bg-gray-900 text-white py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto text-center">
+     <p class="text-gray-400">© 2024 KosKuy. Platform Pencarian Kos Tanjungpinang</p>
+    </div>
+   </footer>
+  </div><!-- PAGE: FAQ -->
+  <div id="faq" class="page">
+   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <button onclick="navigateTo('home')" class="flex items-center gap-2 text-blue-900 font-600 mb-8 hover:gap-3 transition"> <i data-lucide="arrow-left" style="width: 20px; height: 20px;"></i> Kembali </button>
+    <h1 class="text-5xl font-bold text-gray-900 mb-4">Bantuan &amp; FAQ</h1>
+    <p class="text-xl text-gray-600 mb-12">Temukan jawaban atas pertanyaan umum tentang KosKuy</p>
+    <div class="space-y-4">
+     <!-- FAQ Item 1 -->
+     <div class="bg-white rounded-lg shadow-md overflow-hidden">
+      <button onclick="toggleFAQ(this)" class="w-full px-6 py-4 flex items-center justify-between hover:bg-blue-50 transition"> <span class="font-bold text-lg text-gray-900">Bagaimana cara booking kos di KosKuy?</span> <i data-lucide="chevron-down" class="faq-icon" style="width: 24px; height: 24px; transition: transform 0.3s;"></i> </button>
+      <div class="faq-content hidden px-6 py-4 bg-blue-50 border-t border-gray-200">
+       <p class="text-gray-700">Langkah-langkah booking kos:</p>
+       <ol class="list-decimal list-inside text-gray-700 mt-2 space-y-2">
+        <li>Cari kos sesuai preferensi Anda</li>
+        <li>Lihat detail dan fasilitas kos</li>
+        <li>Klik tombol "Booking Sekarang"</li>
+        <li>Isi data diri dan pilih metode pembayaran</li>
+        <li>Konfirmasi booking</li>
+        <li>Pemilik kos akan menghubungi Anda via WhatsApp</li>
+       </ol>
+      </div>
+     </div><!-- FAQ Item 2 -->
+     <div class="bg-white rounded-lg shadow-md overflow-hidden">
+      <button onclick="toggleFAQ(this)" class="w-full px-6 py-4 flex items-center justify-between hover:bg-blue-50 transition"> <span class="font-bold text-lg text-gray-900">Bagaimana cara menghubungi pemilik kos?</span> <i data-lucide="chevron-down" class="faq-icon" style="width: 24px; height: 24px; transition: transform 0.3s;"></i> </button>
+      <div class="faq-content hidden px-6 py-4 bg-blue-50 border-t border-gray-200">
+       <p class="text-gray-700">Anda dapat menghubungi pemilik kos melalui:</p>
+       <ul class="list-disc list-inside text-gray-700 mt-2 space-y-2">
+        <li>Tombol "Chat Pemilik" di halaman detail kos</li>
+        <li>WhatsApp langsung setelah booking</li>
+        <li>Nomor telepon yang tertera di profil pemilik</li>
+       </ul>
+      </div>
+     </div><!-- FAQ Item 3 -->
+     <div class="bg-white rounded-lg shadow-md overflow-hidden">
+      <button onclick="toggleFAQ(this)" class="w-full px-6 py-4 flex items-center justify-between hover:bg-blue-50 transition"> <span class="font-bold text-lg text-gray-900">Metode pembayaran apa saja yang tersedia?</span> <i data-lucide="chevron-down" class="faq-icon" style="width: 24px; height: 24px; transition: transform 0.3s;"></i> </button>
+      <div class="faq-content hidden px-6 py-4 bg-blue-50 border-t border-gray-200">
+       <p class="text-gray-700">KosKuy menerima pembayaran melalui:</p>
+       <ul class="list-disc list-inside text-gray-700 mt-2 space-y-2">
+        <li>Transfer Bank (semua bank Indonesia)</li>
+        <li>E-Wallet (GCash, Dana, LinkAja)</li>
+        <li>Pembayaran langsung ke pemilik kos</li>
+       </ul>
+      </div>
+     </div><!-- FAQ Item 4 -->
+     <div class="bg-white rounded-lg shadow-md overflow-hidden">
+      <button onclick="toggleFAQ(this)" class="w-full px-6 py-4 flex items-center justify-between hover:bg-blue-50 transition"> <span class="font-bold text-lg text-gray-900">Bagaimana kebijakan pembatalan booking?</span> <i data-lucide="chevron-down" class="faq-icon" style="width: 24px; height: 24px; transition: transform 0.3s;"></i> </button>
+      <div class="faq-content hidden px-6 py-4 bg-blue-50 border-t border-gray-200">
+       <p class="text-gray-700">Kebijakan pembatalan:</p>
+       <ul class="list-disc list-inside text-gray-700 mt-2 space-y-2">
+        <li>Pembatalan gratis jika dilakukan 7 hari sebelum tanggal masuk</li>
+        <li>Potongan 50% jika pembatalan 3-7 hari sebelumnya</li>
+        <li>Tidak ada refund jika pembatalan kurang dari 3 hari</li>
+        <li>Hubungi customer service untuk kasus khusus</li>
+       </ul>
+      </div>
+     </div><!-- FAQ Item 5 -->
+     <div class="bg-white rounded-lg shadow-md overflow-hidden">
+      <button onclick="toggleFAQ(this)" class="w-full px-6 py-4 flex items-center justify-between hover:bg-blue-50 transition"> <span class="font-bold text-lg text-gray-900">Bagaimana cara pemilik kos mendaftarkan kos?</span> <i data-lucide="chevron-down" class="faq-icon" style="width: 24px; height: 24px; transition: transform 0.3s;"></i> </button>
+      <div class="faq-content hidden px-6 py-4 bg-blue-50 border-t border-gray-200">
+       <p class="text-gray-700">Langkah-langkah mendaftarkan kos:</p>
+       <ol class="list-decimal list-inside text-gray-700 mt-2 space-y-2">
+        <li>Daftar akun sebagai "Pemilik Kos"</li>
+        <li>Lengkapi profil dan verifikasi data</li>
+        <li>Klik "Tambah Kos Baru"</li>
+        <li>Isi informasi kos lengkap dan unggah foto</li>
+        <li>Tunggu verifikasi dari tim KosKuy (1-2 hari)</li>
+        <li>Kos Anda siap dipasarkan!</li>
+       </ol>
+      </div>
+     </div><!-- FAQ Item 6 -->
+     <div class="bg-white rounded-lg shadow-md overflow-hidden">
+      <button onclick="toggleFAQ(this)" class="w-full px-6 py-4 flex items-center justify-between hover:bg-blue-50 transition"> <span class="font-bold text-lg text-gray-900">Apakah ada biaya untuk pendaftaran?</span> <i data-lucide="chevron-down" class="faq-icon" style="width: 24px; height: 24px; transition: transform 0.3s;"></i> </button>
+      <div class="faq-content hidden px-6 py-4 bg-blue-50 border-t border-gray-200">
+       <p class="text-gray-700">Pendaftaran di KosKuy sepenuhnya GRATIS untuk semua pengguna, baik pencari kos maupun pemilik kos. Kami hanya mengambil komisi kecil ketika ada booking yang berhasil.</p>
+      </div>
+     </div>
+    </div><!-- Contact Support -->
+    <div class="bg-gradient-to-r from-blue-900 to-blue-700 rounded-lg text-white p-12 mt-16 text-center">
+     <h2 class="text-3xl font-bold mb-4">Masih Ada Pertanyaan?</h2>
+     <p class="text-xl mb-6">Tim customer service kami siap membantu Anda 24/7</p>
+     <div class="flex flex-col md:flex-row gap-4 justify-center">
+998      <a href="https://wa.me/628XXXXXXXXXX" target="_blank" class="bg-white hover:bg-gray-100 text-blue-900 font-bold py-3 px-8 rounded-lg transition flex items-center justify-center gap-2"> <i data-lucide="message-circle" style="width: 20px; height: 20px;"></i> Chat WhatsApp </a> <a href="mailto:support@koskuy.id" class="bg-yellow-400 hover:bg-yellow-500 text-blue-900 font-bold py-3 px-8 rounded-lg transition flex items-center justify-center gap-2"> <i data-lucide="mail" style="width: 20px; height: 20px;"></i> Email </a>
+     </div>
+    </div>
+   </div><!-- Footer -->
+   <footer class="bg-gray-900 text-white py-12 px-4 sm:px-6 lg:px-8 mt-20">
+    <div class="max-w-7xl mx-auto text-center">
+     <p class="text-gray-400">© 2024 KosKuy. Platform Pencarian Kos Tanjungpinang</p>
+    </div>
+   </footer>
+  </div><!-- WhatsApp Float Button -->
+  <div class="whatsapp-float" onclick="window.open('https://wa.me/628XXXXXXXXXX', '_blank')" title="Chat WhatsApp">
+   <i data-lucide="message-circle" style="width: 30px; height: 30px; color: white;"></i>
+  </div>
+  <script>
+    let currentPage = 'home';
+    let favorites = JSON.parse(localStorage.getItem('koskuyFavorites')) || [];
+
+    // Sample kos data
+    const kosData = [
+      {
+        id: 1,
+        name: 'Kos Putri Bintang Jaya',
+        area: 'Batu 9',
+        price: 750000,
+        type: 'Putri',
+        rating: 5,
+        reviews: 124,
+        facilities: ['WiFi', 'AC', 'Parkir', 'Laundry'],
+        image: '🏠'
+      },
+      {
+        id: 2,
+        name: 'Kos Putra Sejahtera',
+        area: 'Batu 10',
+        price: 600000,
+        type: 'Putra',
+        rating: 4,
+        reviews: 98,
+        facilities: ['WiFi', 'AC', 'Parkir'],
+        image: '🏠'
+      },
+      {
+        id: 3,
+        name: 'Kos Campur Merdeka',
+        area: 'Dompak',
+        price: 550000,
+        type: 'Campur',
+        rating: 5,
+        reviews: 156,
+        facilities: ['WiFi', 'AC', 'Dapur'],
+        image: '🏠'
+      },
+      {
+        id: 4,
+        name: 'Kos Putri Sejahtera',
+        area: 'Batu 10',
+        price: 800000,
+        type: 'Putri',
+        rating: 4,
+        reviews: 89,
+        facilities: ['WiFi', 'AC', 'Parkir', 'Laundry'],
+        image: '🏠'
+      },
+      {
+        id: 5,
+        name: 'Kos Putra Mandiri',
+        area: 'Senggarang',
+        price: 650000,
+        type: 'Putra',
+        rating: 4,
+        reviews: 76,
+        facilities: ['WiFi', 'Dapur', 'Kamar Mandi Dalam'],
+        image: '🏠'
+      },
+      {
+        id: 6,
+        name: 'Kos Modern Indah',
+        area: 'KM 8',
+        price: 900000,
+        type: 'Campur',
+        rating: 5,
+        reviews: 201,
+        facilities: ['WiFi', 'AC', 'Parkir', 'Laundry', 'Dapur'],
+        image: '🏠'
+      }
+    ];
+
+    const kosImageMap = {
+      1: 'kosputribintangjaya.jpg',
+      2: 'kosputrasejahtera.jpg',
+      3: 'koscampurmerdeka.jpg'
+    };
+
+    let selectedKosId = 1;
+
+    function loadFavoriteIds() {
+      return JSON.parse(localStorage.getItem('koskuyFavorites')) || [];
+    }
+
+    function saveFavoriteIds(favoriteIds) {
+      favorites = favoriteIds;
+      localStorage.setItem('koskuyFavorites', JSON.stringify(favoriteIds));
+    }
+
+    function isFavorite(kosId) {
+      return loadFavoriteIds().includes(kosId);
+    }
+
+    function toggleFavoriteById(kosId, event) {
+      if (event) {
+        event.stopPropagation();
+      }
+
+      const btn = event?.currentTarget;
+
+      const favoriteIds = loadFavoriteIds();
+      const existingIndex = favoriteIds.indexOf(kosId);
+      const willBeFavorite = existingIndex < 0;
+
+      if (existingIndex >= 0) {
+        favoriteIds.splice(existingIndex, 1);
+        showToast('❌ Dihapus dari favorit');
+      } else {
+        favoriteIds.push(kosId);
+        showToast('❤️ Ditambahkan ke favorit!');
+      }
+
+      saveFavoriteIds(favoriteIds);
+
+      if (btn) {
+        btn.classList.toggle('active', willBeFavorite);
+        const icon = btn.querySelector('i');
+        if (icon) {
+          icon.style.fill = willBeFavorite ? 'currentColor' : '';
+          icon.style.color = willBeFavorite ? '#ef4444' : '';
+        }
+      }
+
+      renderCurrentView();
+      syncDetailFavoriteButton();
+    }
+
+    function getSelectedValues(selector) {
+      return Array.from(document.querySelectorAll(selector))
+        .filter(input => input.checked)
+        .map(input => input.value);
+    }
+
+    function priceMatches(kosPrice, ranges) {
+      if (!ranges.length) {
+        const slider = document.getElementById('priceSlider');
+        if (!slider) {
+          return true;
+        }
+        return kosPrice <= parseInt(slider.value, 10);
+      }
+
+      return ranges.some(range => {
+        const [min, max] = range.split('-').map(Number);
+        return kosPrice >= min && kosPrice <= max;
+      });
+    }
+
+    function getFilteredKos() {
+      const areaFilter = document.getElementById('searchArea')?.value || document.getElementById('homeSearchArea')?.value || '';
+      const typeFilter = document.getElementById('searchType')?.value || document.getElementById('homeSearchType')?.value || '';
+      const priceFilter = document.getElementById('searchPrice')?.value || document.getElementById('homeSearchPrice')?.value || '';
+      const selectedAreas = getSelectedValues('#explore .filter-group input[type="checkbox"][value="Batu 9"], #explore .filter-group input[type="checkbox"][value="Batu 10"], #explore .filter-group input[type="checkbox"][value="Dompak"], #explore .filter-group input[type="checkbox"][value="Senggarang"], #explore .filter-group input[type="checkbox"][value="KM 8"]');
+      const selectedTypes = getSelectedValues('#explore .filter-group input[type="checkbox"][value="Putra"], #explore .filter-group input[type="checkbox"][value="Putri"], #explore .filter-group input[type="checkbox"][value="Campur"]');
+      const selectedFacilities = getSelectedValues('#explore .filter-group input[type="checkbox"][value="WiFi"], #explore .filter-group input[type="checkbox"][value="AC"], #explore .filter-group input[type="checkbox"][value="Parkir"], #explore .filter-group input[type="checkbox"][value="Kamar Mandi Dalam"], #explore .filter-group input[type="checkbox"][value="Laundry"]');
+      const selectedPriceRanges = getSelectedValues('#explore .filter-group input[type="checkbox"][value="500000-1000000"], #explore .filter-group input[type="checkbox"][value="1000000-1500000"], #explore .filter-group input[type="checkbox"][value="1500000-2500000"]');
+
+      return kosData.filter(kos => {
+        const matchesArea = (!areaFilter || kos.area === areaFilter) && (!selectedAreas.length || selectedAreas.includes(kos.area));
+        const matchesType = (!typeFilter || kos.type === typeFilter) && (!selectedTypes.length || selectedTypes.includes(kos.type));
+        const matchesFacility = !selectedFacilities.length || selectedFacilities.every(facility => kos.facilities.includes(facility));
+        const matchesPrice = (!priceFilter || matchesPriceFromDropdown(kos.price, priceFilter)) && priceMatches(kos.price, selectedPriceRanges);
+        return matchesArea && matchesType && matchesFacility && matchesPrice;
+      });
+    }
+
+    function matchesPriceFromDropdown(price, priceFilter) {
+      if (!priceFilter) {
+        return true;
+      }
+
+      const [min, max] = priceFilter.split('-').map(Number);
+      return price >= min && price <= max;
+    }
+
+    function renderFavoritePage() {
+      const grid = document.getElementById('favoritesGrid');
+      const favoriteKos = kosData.filter(kos => loadFavoriteIds().includes(kos.id));
+
+      if (!grid) {
+        return;
+      }
+
+      if (!favoriteKos.length) {
+        grid.innerHTML = `
+          <div class="md:col-span-2 xl:col-span-3 bg-white rounded-2xl p-10 text-center shadow-sm border border-gray-100">
+            <div class="w-20 h-20 mx-auto mb-5 rounded-full bg-blue-50 flex items-center justify-center text-blue-900">
+              <i data-lucide="heart" style="width: 36px; height: 36px;"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">Belum ada kos favorit</h2>
+            <p class="text-gray-600 mb-6">Simpan kos yang Anda suka, lalu lihat semuanya di sini.</p>
+            <button onclick="navigateTo('explore')" class="btn-primary text-white px-5 py-3 rounded-lg font-bold">Cari Kos</button>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      grid.innerHTML = favoriteKos.map(kos => `
+        <div class="kos-card hover-lift cursor-pointer" onclick="navigateTo('detail', ${kos.id})">
+          <div class="kos-image relative">
+            <img src="${getKosImageUrl(kos)}" alt="${kos.name}">
+            <div class="image-overlay"></div>
+            <div class="favorite-btn active" onclick="toggleFavoriteById(${kos.id}, event)">
+              <i data-lucide="heart" style="width: 20px; height: 20px; fill: currentColor; color: #ffffff;"></i>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-bold text-lg mb-2">${kos.name}</h3>
+            <p class="text-gray-600 text-sm mb-4 flex items-center gap-2"><i data-lucide="map-pin" style="width: 16px; height: 16px;"></i> ${kos.area}, Tanjungpinang</p>
+            <div class="flex justify-between items-center mb-4">
+              <span class="text-2xl font-bold text-blue-900">Rp${Math.floor(kos.price / 1000)}K</span> <span class="text-sm text-gray-600">/bulan</span>
+            </div>
+            <button class="w-full bg-blue-50 hover:bg-blue-100 text-blue-900 font-bold py-2 rounded-lg transition">Lihat Detail</button>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function renderCurrentView() {
+      if (currentPage === 'explore') {
+        renderKosGrid(getFilteredKos());
+      } else if (currentPage === 'favorites') {
+        renderFavoritePage();
+      } else if (currentPage === 'detail') {
+        renderDetailPage(getKosById(selectedKosId));
+      }
+    }
+
+    function getKosById(kosId) {
+      return kosData.find(kos => kos.id === kosId) || kosData[0];
+    }
+
+    function getKosImageUrl(kos) {
+      if (kos.id === 1) return kosImageMap[1];
+      if (kos.id === 2) return kosImageMap[2];
+      if (kos.id === 3) return kosImageMap[3];
+      if (kos.type === 'Putra') return kosImageMap[2];
+      return kosImageMap[1];
+    }
+
+    function renderDetailPage(kos) {
+      const imageUrl = getKosImageUrl(kos);
+      document.getElementById('detailImage1').src = imageUrl;
+      document.getElementById('detailImage1').alt = kos.name;
+      document.getElementById('detailTitle').textContent = kos.name;
+      document.getElementById('detailArea').textContent = `${kos.area}, Tanjungpinang, Kepulauan Riau`;
+      document.getElementById('detailDescription1').textContent = `${kos.name} adalah hunian terpercaya yang terletak di area ${kos.area} Tanjungpinang. Dengan fasilitas lengkap dan harga terjangkau, kami siap menjadi rumah kedua Anda.`;
+      document.getElementById('detailDescription2').textContent = `Lokasi strategis dekat dengan berbagai kampus, sekolah, dan pusat perbelanjaan di Tanjungpinang. Keamanan 24 jam dengan CCTV dan sistem akses pintar memastikan kenyamanan Anda.`;
+      document.getElementById('detailPrice').textContent = `Rp${Math.floor(kos.price / 1000)}K`;
+      document.getElementById('bookingTitle').textContent = `Booking ${kos.name}`;
+      document.getElementById('bookingArea').innerHTML = `<i data-lucide="map-pin" style="width: 18px; height: 18px;"></i> ${kos.area}, Tanjungpinang`;
+      document.getElementById('bookingPrice').textContent = `Rp${kos.price.toLocaleString('id-ID')}`;
+      document.getElementById('bookingTotal').textContent = `Rp${kos.price.toLocaleString('id-ID')}`;
+      syncDetailFavoriteButton();
+      lucide.createIcons();
+    }
+
+    function syncDetailFavoriteButton() {
+      const btn = document.getElementById('favoriteDetailBtn');
+      if (!btn) {
+        return;
+      }
+
+      if (isFavorite(selectedKosId)) {
+        btn.classList.add('active');
+        btn.innerHTML = '<i data-lucide="heart" style="width: 20px; height: 20px; fill: currentColor; color: #ef4444;"></i> Tersimpan';
+      } else {
+        btn.classList.remove('active');
+        btn.innerHTML = '<i data-lucide="heart" style="width: 20px; height: 20px;"></i> Simpan Favorit';
+      }
+
+      lucide.createIcons();
+    }
+
+    function navigateTo(page, kosId = null) {
+      const pages = document.querySelectorAll('.page');
+      pages.forEach(p => p.classList.remove('active'));
+      
+      document.getElementById(page).classList.add('active');
+      currentPage = page;
+
+      if (kosId !== null) {
+        selectedKosId = kosId;
+      }
+      
+      // Update navbar active state
+      const navLinks = document.querySelectorAll('.nav-link');
+      navLinks.forEach(link => {
+        if (link.getAttribute('data-page') === page) {
+          link.classList.add('navbar-active');
+        } else {
+          link.classList.remove('navbar-active');
+        }
+      });
+
+      window.scrollTo(0, 0);
+      
+      if (page === 'detail') {
+        renderDetailPage(getKosById(selectedKosId));
+      }
+
+      if (page === 'booking') {
+        renderDetailPage(getKosById(selectedKosId));
+      }
+
+      if (page === 'explore') {
+        renderKosGrid(getFilteredKos());
+      }
+
+      if (page === 'favorites') {
+        renderFavoritePage();
+      }
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+    }
+
+    function toggleFavorite(event) {
+      event.stopPropagation();
+    }
+
+    function toggleFavoriteDetail() {
+      toggleFavoriteById(selectedKosId);
+    }
+
+    function updatePriceDisplay() {
+      const slider = document.getElementById('priceSlider');
+      const value = parseInt(slider.value);
+      document.getElementById('priceValue').textContent = new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0
+      }).format(value);
+    }
+
+    function applyHomeSearch() {
+      const homeSearchArea = document.getElementById('homeSearchArea');
+      const homeSearchType = document.getElementById('homeSearchType');
+      const homeSearchPrice = document.getElementById('homeSearchPrice');
+      const searchArea = document.getElementById('searchArea');
+      const searchType = document.getElementById('searchType');
+      const searchPrice = document.getElementById('searchPrice');
+
+      if (searchArea && homeSearchArea) searchArea.value = homeSearchArea.value;
+      if (searchType && homeSearchType) searchType.value = homeSearchType.value;
+      if (searchPrice && homeSearchPrice) searchPrice.value = homeSearchPrice.value;
+
+      navigateTo('explore');
+      renderKosGrid(getFilteredKos());
+    }
+
+    function renderKosGrid(data) {
+      const grid = document.getElementById('kosGrid');
+      grid.innerHTML = data.map(kos => `
+        <div class="kos-card hover-lift cursor-pointer" onclick="navigateTo('detail', ${kos.id})">
+          <div class="kos-image relative">
+            <img src="${getKosImageUrl(kos)}" alt="${kos.name}">
+            <div class="favorite-btn ${isFavorite(kos.id) ? 'active' : ''}" onclick="toggleFavoriteById(${kos.id}, event)">
+              <i data-lucide="heart" style="width: 20px; height: 20px; ${isFavorite(kos.id) ? 'fill: currentColor; color: #ffffff;' : 'color: #9ca3af;'}"></i>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-bold text-lg mb-2">${kos.name}</h3>
+            <p class="text-gray-600 text-sm mb-4 flex items-center gap-2">
+              <i data-lucide="map-pin" style="width: 16px; height: 16px;"></i>
+              ${kos.area}, Tanjungpinang
+            </p>
+            <div class="flex justify-between items-center mb-4">
+              <span class="text-2xl font-bold text-blue-900">Rp${Math.floor(kos.price / 1000)}K</span>
+              <span class="text-sm text-gray-600">/bulan</span>
+            </div>
+            <div class="flex items-center gap-2 mb-4">
+              <div class="rating-stars flex">
+                ${Array(5).fill(0).map((_, i) => `<i data-lucide="star" style="width: 16px; height: 16px; ${i < kos.rating ? 'fill: currentColor' : ''};"></i>`).join('')}
+              </div>
+              <span class="text-sm text-gray-600">(${kos.reviews} review)</span>
+            </div>
+            <button class="w-full bg-blue-50 hover:bg-blue-100 text-blue-900 font-bold py-2 rounded-lg transition">
+              Lihat Detail
+            </button>
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('kosCount').textContent = data.length.toString();
+      lucide.createIcons();
+    }
+
+    function applyFilters() {
+      if (currentPage === 'explore') {
+        renderKosGrid(getFilteredKos());
+      }
+    }
+
+    function resetFilters() {
+      document.querySelectorAll('#explore .checkbox-custom input').forEach(cb => cb.checked = false);
+      const priceSlider = document.getElementById('priceSlider');
+      if (priceSlider) {
+        priceSlider.value = '1500000';
+        updatePriceDisplay();
+      }
+      const searchArea = document.getElementById('searchArea');
+      const searchType = document.getElementById('searchType');
+      const searchPrice = document.getElementById('searchPrice');
+      if (searchArea) searchArea.value = '';
+      if (searchType) searchType.value = '';
+      if (searchPrice) searchPrice.value = '';
+      renderKosGrid(kosData);
+    }
+
+    function applySorting(sortBy) {
+      let sorted = getFilteredKos();
+      if (sortBy === 'termurah') sorted.sort((a, b) => a.price - b.price);
+      else if (sortBy === 'termahal') sorted.sort((a, b) => b.price - a.price);
+      else if (sortBy === 'rating') sorted.sort((a, b) => b.rating - a.rating);
+      renderKosGrid(sorted);
+    }
+
+    function submitBooking(event) {
+      event.preventDefault();
+      showToast('✅ Booking berhasil! Pemilik kos akan menghubungi Anda via WhatsApp');
+      setTimeout(() => navigateTo('home'), 2000);
+    }
+
+    function submitLogin(event) {
+      event.preventDefault();
+      showToast('✅ Login berhasil!');
+      setTimeout(() => navigateTo('home'), 1500);
+    }
+
+    function submitRegister(event) {
+      event.preventDefault();
+      showToast('✅ Akun berhasil dibuat!');
+      setTimeout(() => navigateTo('login'), 1500);
+    }
+
+    function loginWithGoogle() {
+      showToast('✅ Login dengan Google berhasil!');
+      setTimeout(() => navigateTo('home'), 1500);
+    }
+
+    function registerWithGoogle() {
+      showToast('✅ Daftar dengan Google berhasil!');
+      setTimeout(() => navigateTo('home'), 1500);
+    }
+
+    function toggleFAQ(button) {
+      const content = button.nextElementSibling;
+      const icon = button.querySelector('.faq-icon');
+      
+      document.querySelectorAll('.faq-content').forEach(el => {
+        if (el !== content) {
+          el.classList.add('hidden');
+          el.previousElementSibling.querySelector('.faq-icon').style.transform = 'rotate(0deg)';
+        }
+      });
+      
+      content.classList.toggle('hidden');
+      icon.style.transform = content.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+    }
+
+    function showToast(message) {
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.textContent = message;
+      document.body.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.style.animation = 'slideOut 0.3s ease forwards';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    // Initialize
+    window.addEventListener('load', () => {
+      lucide.createIcons();
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9feb3151d6147a47',t:'MTc3OTI3ODU0OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
